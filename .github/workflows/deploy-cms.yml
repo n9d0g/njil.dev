@@ -6,15 +6,28 @@ on:
     paths: ['cms/**']
   workflow_dispatch:
 
+# Studio deploys run one at a time and are never cancelled partway.
+concurrency:
+  group: deploy-cms
+  cancel-in-progress: false
+
+env:
+  SITE_NAME: njil Sanity Studio
+  DEPLOY_URL: https://njil.sanity.studio
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Vite+
-        uses: voidzero-dev/setup-vp@v1.21.2
+        id: setup
+        uses: voidzero-dev/setup-vp@v1.22.0
         with:
           node-version-file: '.node-version'
           cache: true
@@ -22,6 +35,23 @@ jobs:
             args: ['--frozen-lockfile', '--filter', 'cms...']
 
       - name: Deploy to Sanity
+        id: deploy
         run: vp run cms:deploy
         env:
           SANITY_AUTH_TOKEN: ${{ secrets.SANITY_AUTH_TOKEN }}
+
+      - name: Notify Discord
+        if: always()
+        uses: n9d0g/baseline/actions/notify-discord@main
+        with:
+          webhook-url: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          site-name: ${{ env.SITE_NAME }}
+          site-url: ${{ env.DEPLOY_URL }}
+          steps: |
+            Install=${{ steps.setup.outcome }}
+            Deploy=${{ steps.deploy.outcome }}
+          deployed: ${{ steps.deploy.outcome }}
+          job-status: ${{ job.status }}
+          # Pushes say nothing; a manual run says so.
+          fields: >-
+            [{"name": "Trigger", "inline": true, "value": "${{ github.event_name != 'push' && github.event_name || '' }}"}]
