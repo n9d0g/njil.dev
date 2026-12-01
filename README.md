@@ -35,7 +35,7 @@ A pre-commit hook runs `vp check --fix` on the staged files.
 ## CI, deploys and releases
 
 - **Pull requests** to `dev` and `main` run the `check` and `test` scripts through the shared workflow in n9d0g/baseline (`.github/workflows/ci.yml`). `dev`'s branch protection requires it (`check / check`).
-- **Branches:** `dev` deploys to [dev.njil.dev](https://dev.njil.dev) (Worker `njil-qa`) and `main` to [njil.dev](https://njil.dev) (Worker `njil-prod`). Changes land on `dev` first, then reach `main`. Renovate opens its PRs against `dev`.
+- **Branches:** `dev` deploys to [dev.njil.dev](https://dev.njil.dev) (Worker `njil-qa`) and `main` to [njil.dev](https://njil.dev) (Worker `njil-prod`). Every change, Renovate's too, lands on `dev` and reaches `main` only through a dev → main promotion PR. No paired PRs to both branches.
 - **Every push to `dev` or `main`** deploys (`.github/workflows/deploy.yml`):
   1. check and test, skipped when a passing PR CI run already tested exactly this code
   2. work out the version (`main` only, below)
@@ -51,7 +51,8 @@ A pre-commit hook runs `vp check --fix` on the staged files.
   - **The build** uses it, so the footer shows it.
   - **Once the deploy succeeds**, it creates the GitHub Release `vX.Y.Z` on the deployed commit, then pushes `chore: release X.Y.Z` to `main` to bump `package.json`. The GitHub Releases page is the changelog.
 - **The Sanity Studio** deploys from `.github/workflows/deploy-cms.yml` on a push to `main` that touches `cms/**`, or by hand (`gh workflow run deploy-cms.yml`), and posts to Discord too.
-- **Merging:** pull requests are squash-merged only, so **PR titles must be conventional commits with a gitmoji shortcode** (`feat: :sparkles: …`, `fix: :bug: …`). The title becomes the commit the deploy reads for the version.
+- **Merging:** pull requests into `dev` are squash-merged, so **PR titles must be conventional commits with a gitmoji shortcode** (`feat: :sparkles: …`, `fix: :bug: …`). The title becomes the commit the deploy reads for the version.
+- **Promotions** (dev → main) merge with a merge commit (`gh pr merge --merge`), never a squash: a squash never moves the branches' merge-base, so `dev` and `main` drift apart and later changes conflict. The `main` deploy reads every commit the promotion brings, and the biggest bump wins.
 
 ## Environment variables
 

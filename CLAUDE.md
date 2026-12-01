@@ -1,7 +1,7 @@
 ## Conventions
 
-- PR titles are conventional commits with a gitmoji shortcode (`feat: :sparkles: …`, `fix: :bug: …`, `chore: :wrench: …`). PRs are squash-merged, so the title becomes the commit the `main` deploy reads to choose the next version (ADR-0004).
-- Changes land on `dev` (dev.njil.dev) first, then on `main` (njil.dev). Merging to either deploys it. See the README's "CI, deploys and releases" section.
+- PR titles are conventional commits with a gitmoji shortcode (`feat: :sparkles: …`, `fix: :bug: …`, `chore: :wrench: …`). PRs into `dev` are squash-merged, so the title becomes the commit the `main` deploy reads to choose the next version (ADR-0004).
+- Every change lands on `dev` (dev.njil.dev) and reaches `main` (njil.dev) only through a dev → main promotion PR, merged with a merge commit (`gh pr merge --merge`), never squashed. No paired PRs to both branches. Merging to either deploys it. See the README's "CI, deploys and releases" section.
 - `pnpm-workspace.yaml` pins `vite-plus` and the `vite` alias together in its catalog; move them as one.
 - Secrets come from the 1Password Environment mounted as `.env`. Never create `.dev.vars` or commit a value (see the README's "Environment variables").
 
