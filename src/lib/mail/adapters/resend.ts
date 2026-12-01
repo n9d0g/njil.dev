@@ -8,7 +8,8 @@ export function createResendMailer(apiKey: string): Mailer {
 	const resend = new Resend(apiKey)
 
 	return {
-		async send(messages, { idempotencyKey } = {}) {
+		async send(messages, options = {}) {
+			const { idempotencyKey } = options
 			let sent = 0
 			let failed = 0
 
