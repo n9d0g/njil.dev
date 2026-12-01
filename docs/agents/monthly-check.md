@@ -1,6 +1,6 @@
 # Monthly check: njil.dev
 
-The repo-specific part of the monthly check. Read it alongside the shared checklist. Dependency PRs from Renovate target `dev` (staging, dev.njil.dev); `main` (njil.dev) only gets them through the usual dev → main PR.
+The repo-specific part of the monthly check. Read it alongside the shared checklist. Dependency PRs from Renovate target `dev` (staging, dev.njil.dev); `main` (njil.dev) only gets them through the usual dev → main promotion PR, merged with a merge commit.
 
 ## Extra checks
 
@@ -21,8 +21,7 @@ The repo-specific part of the monthly check. Read it alongside the shared checkl
 
 ## Leave alone
 
-- The dev → main PR: Nathan merges it, and it's what releases.
+- The dev → main promotion PR: Nathan merges it (with a merge commit), and it's what releases.
 - Worker secrets (`wrangler secret put`), GitHub Actions secrets and variables, and the 1Password Environment: report expiry, don't rotate.
 - `wrangler.jsonc` routes, Worker names and Sentry DSN.
 - The Sanity dataset and schema content (`cms/schemaTypes`) beyond what a dependency bump requires.
-- `v1` and `ci/version-at-deploy` branches: ask before deleting.
