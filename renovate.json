@@ -1,0 +1,17 @@
+{
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"extends": ["github>n9d0g/renovate-config"],
+	"baseBranchPatterns": ["dev"],
+	"packageRules": [
+		{
+			"description": "vite-plus and the vite it aliases (pnpm-workspace.yaml catalog) and its setup action move together, majors included.",
+			"matchPackageNames": [
+				"vite-plus",
+				"@voidzero-dev/vite-plus-core",
+				"voidzero-dev/setup-vp"
+			],
+			"groupName": "vite-plus",
+			"groupSlug": "vite-plus"
+		}
+	]
+}
