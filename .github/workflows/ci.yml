@@ -13,22 +13,7 @@ permissions:
   contents: read
 
 jobs:
-  # Branch protection requires this job ("check") on dev and main, so a PR
-  # with auto-merge on merges as soon as it passes (ADR-0004).
+  # Check and test, then record the tested tree so the deploy can skip them
+  # (n9d0g/baseline). Branch protection on dev requires "check / check".
   check:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Setup Vite+
-        uses: voidzero-dev/setup-vp@v1.21.2
-        with:
-          node-version-file: '.node-version'
-          cache: true
-
-      - name: Check
-        run: vp check
-
-      - name: Test
-        run: vp test run
+    uses: n9d0g/baseline/.github/workflows/ci.yml@main
