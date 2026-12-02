@@ -16,18 +16,18 @@
 		"typegen": "sanity schema extract --force && sanity typegen generate"
 	},
 	"dependencies": {
-		"@sanity/code-input": "^7.3.14",
-		"@sanity/vision": "^6.21.0",
+		"@sanity/code-input": "^7.3.17",
+		"@sanity/vision": "^6.25.0",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1",
-		"sanity": "^6.21.0",
-		"styled-components": "^6.6.0"
+		"sanity": "^6.25.0",
+		"styled-components": "^6.7.0"
 	},
 	"devDependencies": {
-		"@types/react": "^19.3.0",
+		"@types/react": "^19.3.3",
 		"typescript": "^7.0.2"
 	},
 	"engines": {
-		"node": ">=22.12"
+		"node": ">=22.23.5"
 	}
 }
