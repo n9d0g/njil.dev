@@ -31,7 +31,6 @@
 		"@iconify-json/mdi": "^1.2.3",
 		"@iconify-json/simple-icons": "^1.2.105",
 		"@iconify-json/vscode-icons": "^1.2.103",
-		"@portabletext/types": "^4.0.3",
 		"@sanity/astro": "^3.6.2",
 		"@sanity/client": "^8.17.0",
 		"@sanity/webhook": "^4.0.4",

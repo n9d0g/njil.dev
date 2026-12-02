@@ -1,8 +1,6 @@
 import { SANITY_API_KEY, SANITY_PROJECT_ID } from 'astro:env/server'
 import { createClient, type SanityClient } from '@sanity/client'
 
-export { SANITY_PROJECT_ID }
-
 let sanityClient: SanityClient | undefined
 
 export function getSanityClient() {

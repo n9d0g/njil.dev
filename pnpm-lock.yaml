@@ -215,9 +215,6 @@ importers:
       '@iconify-json/vscode-icons':
         specifier: ^1.2.103
         version: 1.2.103
-      '@portabletext/types':
-        specifier: ^4.0.3
-        version: 4.0.3
       '@sanity/astro':
         specifier: ^3.6.2
         version: 3.6.2(@sanity/client@8.17.0(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(jsdom@29.1.1(@noble/hashes@2.4.0))(vitest@5.1.1))(@types/react@19.3.3)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(astro@7.4.13(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(typescript@7.0.2)(yaml@2.9.1))(jsdom@29.1.1(@noble/hashes@2.4.0))(react-dom@19.3.1(react@19.3.1))(react-is@19.3.1)(react@19.3.1)(sanity@6.25.0(4995226a2ab2694dae83395ce6ba447f))(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@7.0.2)(vitest@5.1.1)
