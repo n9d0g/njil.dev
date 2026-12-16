@@ -87,5 +87,3 @@ export function createContributions({
 
 	return { getContributionGraph }
 }
-
-export type Contributions = ReturnType<typeof createContributions>

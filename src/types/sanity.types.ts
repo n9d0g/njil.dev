@@ -142,6 +142,36 @@ export type SanityImageHotspot = {
   width?: number;
 };
 
+export type SanityReleaseMetadata = {
+  _type: "sanity.releaseMetadata";
+  title?: string;
+  description?: string;
+  releaseType?: "asap" | "scheduled" | "undecided";
+  intendedPublishAt?: string;
+  cardinality?: "many" | "one";
+};
+
+export type SystemRelease = {
+  _id: string;
+  _type: "system.release";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  state?: "active" | "archiving" | "unarchiving" | "archived" | "published" | "publishing" | "scheduled" | "scheduling";
+  error?: {
+    message?: string;
+  };
+  publishAt?: string;
+  publishedAt?: string;
+  metadata?: SanityReleaseMetadata;
+  finalDocumentStates?: Array<{
+    id?: string;
+    _key: string;
+  }>;
+  userId?: string;
+};
+
 export type Code = {
   _type: "code";
   language?: string;
@@ -247,7 +277,7 @@ export type Geopoint = {
   alt?: number;
 };
 
-export type AllSanitySchemaTypes = Bet | Subscriber | Tag | Slug | TagReference | SanityImageAssetReference | Blog | SanityImageCrop | SanityImageHotspot | Code | SanityImagePaletteSwatch | SanityImagePalette | SanityImageDimensions | SanityImageMetadata | SanityFileAsset | SanityAssetSourceData | SanityImageAsset | Geopoint;
+export type AllSanitySchemaTypes = Bet | Subscriber | Tag | Slug | TagReference | SanityImageAssetReference | Blog | SanityImageCrop | SanityImageHotspot | SanityReleaseMetadata | SystemRelease | Code | SanityImagePaletteSwatch | SanityImagePalette | SanityImageDimensions | SanityImageMetadata | SanityFileAsset | SanityAssetSourceData | SanityImageAsset | Geopoint;
 
 // Source: ../src/lib/bets/index.ts
 // Variable: betsQuery
@@ -269,7 +299,11 @@ export type BetsQueryResult = Array<{
 export type BlogListQueryResult = Array<{
   _id: string;
   title: string | null;
-  slug: Slug | null;
+  slug: {
+    _type: "slug";
+    current: string;
+    source?: string;
+  };
   publishedAt: string | null;
   description: string | null;
   tags: Array<{
@@ -288,7 +322,11 @@ export type BlogListQueryResult = Array<{
 // Query: *[	_type == "blog"	&& defined(slug.current)]|order(publishedAt desc){	title,	slug,	tags[]->{ name }}
 export type BlogLinksQueryResult = Array<{
   title: string | null;
-  slug: Slug | null;
+  slug: {
+    _type: "slug";
+    current: string;
+    source?: string;
+  };
   tags: Array<{
     name: string | null;
   }> | null;
