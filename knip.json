@@ -1,0 +1,11 @@
+{
+	"$schema": "https://unpkg.com/knip@6/schema.json",
+	"workspaces": {
+		".": { "entry": ["src/emails/*.tsx"] },
+		"cms": {}
+	},
+	"ignoreDependencies": ["@iconify-json/*", "@sentry/cloudflare", "sanity"],
+	"ignore": ["src/types/sanity.types.ts"],
+	"ignoreExportsUsedInFile": true,
+	"exclude": ["duplicates"]
+}
