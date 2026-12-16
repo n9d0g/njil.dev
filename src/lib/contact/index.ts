@@ -63,5 +63,3 @@ export function createContact({ mailer, humanCheck, from, to }: ContactConfig) {
 
 	return { send }
 }
-
-export type Contact = ReturnType<typeof createContact>

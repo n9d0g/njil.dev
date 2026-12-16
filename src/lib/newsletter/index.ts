@@ -222,5 +222,3 @@ export function createNewsletter({
 
 	return { subscribe, announce, unsubscribe }
 }
-
-export type Newsletter = ReturnType<typeof createNewsletter>
