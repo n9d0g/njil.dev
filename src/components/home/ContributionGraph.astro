@@ -40,43 +40,43 @@ const label = (count: number, date: string) =>
 			class="grid w-full grid-flow-col grid-rows-7 gap-[2px] p-4 group-data-[loading]:hidden"
 			aria-hidden="true"
 		>
-			{
-				graph.weeks.map((week, x) =>
-					week.map((day) => (
-						<span
-							title={label(day.count, day.date)}
-							class:list={['aspect-square rounded-[1px]', LEVEL_CLASSES[day.level]]}
-							style={`grid-column: ${x + 1}; grid-row: ${new Date(`${day.date}T00:00:00Z`).getUTCDay() + 1}`}
-						/>
-					))
-				)
-			}
+			{graph.weeks.map((week, x) =>
+				week.map((day) => (
+					<span
+						title={label(day.count, day.date)}
+						class:list={[
+							'aspect-square rounded-[1px]',
+							LEVEL_CLASSES[day.level],
+						]}
+						style={`grid-column: ${x + 1}; grid-row: ${new Date(`${day.date}T00:00:00Z`).getUTCDay() + 1}`}
+					/>
+				))
+			)}
 		</div>
 		<!-- Shown while three.js loads, roughly where the skyline's plane will be -->
 		<div
 			data-skeleton
 			class="hidden w-[87%] [aspect-ratio:53/7] md:w-2/3 rotate-x-[66deg] rounded-sm bg-slate-800 transition-opacity duration-500 group-data-[loading]:block motion-safe:animate-pulse motion-reduce:transition-none"
 			aria-hidden="true"
-		>
-		</div>
+		></div>
 		<p
 			data-tooltip
 			class="pointer-events-none absolute hidden rounded bg-slate-900/90 px-2 py-1 text-xs text-slate-100"
-		>
-		</p>
+		></p>
 	</div>
-	<figcaption
-		class="mt-2 flex justify-between text-xs font-light text-gray-500"
-	>
+	<figcaption class="mt-2 flex justify-between text-xs font-light text-gray-500">
 		<a
 			href={graph.profileUrl}
 			target="_blank"
 			rel="noopener noreferrer"
 			class="transition hover:text-gray-50"
 		>
-			{graph.total.toLocaleString('en-CA')} contributions on GitHub in the last year
+			{graph.total.toLocaleString('en-CA')} contributions on GitHub in the last
+			year
 		</a>
-		<span data-hint class="hidden">drag to spin</span>
+		<span data-hint class="hidden">
+			drag to spin
+		</span>
 	</figcaption>
 </figure>
 
@@ -105,7 +105,9 @@ const label = (count: number, date: string) =>
 
 	// Runs on every page view, including client-side navigations back home
 	document.addEventListener('astro:page-load', () => {
-		const root = document.querySelector<HTMLElement>('[data-contribution-graph]')
+		const root = document.querySelector<HTMLElement>(
+			'[data-contribution-graph]'
+		)
 		if (!root || !hasWebGL()) return
 
 		const graph: ContributionGraph = JSON.parse(root.dataset.contributionGraph!)
@@ -125,7 +127,9 @@ const label = (count: number, date: string) =>
 				if (!entries.some((e) => e.isIntersecting)) return
 				observer.disconnect()
 
-				const { mountSkyline } = await skyline.catch(() => ({ mountSkyline: null }))
+				const { mountSkyline } = await skyline.catch(() => ({
+					mountSkyline: null,
+				}))
 				if (!mountSkyline || !root.isConnected) return
 				dispose = mountSkyline(root, graph, () => {
 					root.querySelector('[data-flat]')?.remove()

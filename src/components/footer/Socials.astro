@@ -42,20 +42,18 @@ const socials = [
 ---
 
 <section class="flex justify-center gap-4">
-	{
-		socials.map((social) => (
-			<a
-				href={social.href}
-				target={social.external ? '_blank' : undefined}
-				rel={social.external ? 'noopener noreferrer' : undefined}
-				class="size-6"
-				aria-label={social.label}
-			>
-				<Icon
-					name={social.icon}
-					class="text-gray-600 transition hover:text-gray-50"
-				/>
-			</a>
-		))
-	}
+	{socials.map((social) => (
+		<a
+			href={social.href}
+			target={social.external ? '_blank' : undefined}
+			rel={social.external ? 'noopener noreferrer' : undefined}
+			class="size-6"
+			aria-label={social.label}
+		>
+			<Icon
+				name={social.icon}
+				class="text-gray-600 transition hover:text-gray-50"
+			/>
+		</a>
+	))}
 </section>

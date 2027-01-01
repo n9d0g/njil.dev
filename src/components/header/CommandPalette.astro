@@ -6,7 +6,9 @@
 	class="ml-auto cursor-pointer rounded max-[359px]:hidden border border-slate-700 px-2 text-xs text-gray-500 transition hover:border-slate-500 hover:text-gray-50"
 >
 	<span class="sr-only">open command palette</span>
-	<kbd data-palette-key aria-hidden="true" class="font-sans">⌘K</kbd>
+	<kbd data-palette-key aria-hidden="true" class="font-sans">
+		⌘K
+	</kbd>
 </button>
 
 <dialog
@@ -31,8 +33,7 @@
 		role="listbox"
 		aria-label="results"
 		class="max-h-80 overflow-y-auto py-2"
-	>
-	</ul>
+	></ul>
 	<p data-palette-notice hidden class="px-4 pb-3 text-xs text-gray-500"></p>
 </dialog>
 
@@ -146,7 +147,11 @@
 			?.scrollIntoView({ block: 'nearest' })
 	}
 
-	function bind({ dialog, input, list }: NonNullable<ReturnType<typeof elements>>) {
+	function bind({
+		dialog,
+		input,
+		list,
+	}: NonNullable<ReturnType<typeof elements>>) {
 		if (bound.has(dialog)) return
 		bound.add(dialog)
 

@@ -30,15 +30,21 @@
 
 	// Runs on every page view, including client-side navigations
 	document.addEventListener('astro:page-load', () => {
-		const form = document.getElementById('newsletter-form') as HTMLFormElement | null
+		const form = document.getElementById(
+			'newsletter-form'
+		) as HTMLFormElement | null
 		if (!form) return
 		const messageEl = document.getElementById('form-message')!
-		const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!
+		const submitBtn = form.querySelector<HTMLButtonElement>(
+			'button[type="submit"]'
+		)!
 
 		form.addEventListener('submit', async (e) => {
 			e.preventDefault()
 
-			const email = form.querySelector<HTMLInputElement>('input[name="email"]')!.value
+			const email = form.querySelector<HTMLInputElement>(
+				'input[name="email"]'
+			)!.value
 
 			submitBtn.disabled = true
 			submitBtn.textContent = 'subscribing...'

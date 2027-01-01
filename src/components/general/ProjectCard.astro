@@ -9,9 +9,7 @@ interface Props {
 const { title, url, period, description, tech, repo } = Astro.props.project
 ---
 
-<article
-	class="flex flex-col justify-between rounded border border-gray-700 p-4 transition hover:border-gray-400"
->
+<article class="flex flex-col justify-between rounded border border-gray-700 p-4 transition hover:border-gray-400">
 	<div>
 		<div class="flex flex-col">
 			<h2 class="text-base text-slate-100">{title}</h2>
@@ -24,24 +22,18 @@ const { title, url, period, description, tech, repo } = Astro.props.project
 				{url.replace('https://', '')}
 			</a>
 		</div>
-		<p class="mb-1 text-xs font-light text-gray-400">
-			{period}
-		</p>
-		<p class="my-2 text-sm font-light text-slate-300">
-			{description}
-		</p>
+		<p class="mb-1 text-xs font-light text-gray-400">{period}</p>
+		<p class="my-2 text-sm font-light text-slate-300">{description}</p>
 	</div>
 	<div class="flex flex-col">
 		<div class="mt-4 flex gap-2">
-			{
-				tech.map(({ icon, name }) => (
-					<Icon
-						name={icon}
-						title={name}
-						class="h-7 w-auto rounded-lg grayscale transition hover:grayscale-0"
-					/>
-				))
-			}
+			{tech.map(({ icon, name }) => (
+				<Icon
+					name={icon}
+					title={name}
+					class="h-7 w-auto rounded-lg grayscale transition hover:grayscale-0"
+				/>
+			))}
 		</div>
 		<div class="mt-4 flex flex-col items-end gap-1">
 			<a
@@ -58,8 +50,7 @@ const { title, url, period, description, tech, repo } = Astro.props.project
 				target="_blank"
 				rel="noopener noreferrer"
 			>
-				view github source{' '}
-				<Icon name="mdi:chevron-right" class="h-4 w-auto" />
+				view github source <Icon name="mdi:chevron-right" class="h-4 w-auto" />
 			</a>
 		</div>
 	</div>

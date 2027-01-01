@@ -13,6 +13,8 @@ const jobs = await career.getJobs()
 	</p>
 	<hr class="my-4 border-slate-700" />
 	<section class="grid grid-cols-1 gap-4 md:grid-cols-2">
-		{jobs.map((job) => <WorkCard {job} />)}
+		{jobs.map((job) => (
+			<WorkCard {job} />
+		))}
 	</section>
 </Layout>
