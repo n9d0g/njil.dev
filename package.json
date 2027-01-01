@@ -24,7 +24,7 @@
 		"test": "vp test run"
 	},
 	"dependencies": {
-		"@astrojs/cloudflare": "^14.4.11",
+		"@astrojs/cloudflare": "^15.0.1",
 		"@astrojs/react": "^7.1.12",
 		"@astrojs/ts-plugin": "^1.11.1",
 		"@iconify-json/logos": "^1.2.21",
