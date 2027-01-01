@@ -17,20 +17,18 @@ const { asset, alt, caption } = node
 const imageUrl = asset.url || ''
 ---
 
-{
-	imageUrl && (
-		<figure class="not-prose my-8">
-			<img
-				src={imageUrl}
-				alt={alt || ''}
-				class="w-full rounded-lg"
-				loading="lazy"
-			/>
-			{caption && (
-				<figcaption class="mt-2 text-center text-sm text-gray-400 italic">
-					{caption}
-				</figcaption>
-			)}
-		</figure>
-	)
-}
+{imageUrl && (
+	<figure class="not-prose my-8">
+		<img
+			src={imageUrl}
+			alt={alt || ''}
+			class="w-full rounded-lg"
+			loading="lazy"
+		/>
+		{caption && (
+			<figcaption class="mt-2 text-center text-sm text-gray-400 italic">
+				{caption}
+			</figcaption>
+		)}
+	</figure>
+)}

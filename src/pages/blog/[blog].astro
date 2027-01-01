@@ -13,11 +13,16 @@ const post = await blog.getBlogPost(Astro.params.blog ?? '')
 if (!post) return Astro.rewrite('/404')
 ---
 
-<Layout title={`Nathan Lardizabal | ${post.title}`} description={post.description}>
+<Layout
+	title={`Nathan Lardizabal | ${post.title}`}
+	description={post.description}
+>
 	<article class="prose dark:prose-invert">
 		<h1 class="mb-2 text-2xl font-semibold lowercase">{post.title}</h1>
 		<div class="flex gap-2">
-			{post.tags.map((tag) => <Chip {tag} />)}
+			{post.tags.map((tag) => (
+				<Chip {tag} />
+			))}
 		</div>
 		<p class="my-2 text-sm font-light text-gray-400 italic">
 			by {post.author} | {post.displayDate}

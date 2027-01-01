@@ -29,27 +29,25 @@ const getGridClass = (index: number, total: number) => {
 
 <div class="not-prose my-8">
 	<div class="grid auto-rows-[150px] grid-cols-2 gap-3 md:grid-cols-3">
-		{
-			images.map((image, index) => (
-				<div
-					class:list={[
-						'group relative overflow-hidden rounded-lg',
-						getGridClass(index, images.length),
-					]}
-				>
-					<img
-						src={image.url}
-						alt={image.alt || ''}
-						class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-						loading="lazy"
-					/>
-					{image.alt && (
-						<div class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/60 to-transparent p-3 opacity-0 transition group-hover:opacity-100">
-							<p class="text-sm text-white">{image.alt}</p>
-						</div>
-					)}
-				</div>
-			))
-		}
+		{images.map((image, index) => (
+			<div
+				class:list={[
+					'group relative overflow-hidden rounded-lg',
+					getGridClass(index, images.length),
+				]}
+			>
+				<img
+					src={image.url}
+					alt={image.alt || ''}
+					class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+					loading="lazy"
+				/>
+				{image.alt && (
+					<div class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/60 to-transparent p-3 opacity-0 transition group-hover:opacity-100">
+						<p class="text-sm text-white">{image.alt}</p>
+					</div>
+				)}
+			</div>
+		))}
 	</div>
 </div>

@@ -8,9 +8,7 @@ const inputClass =
 
 <Layout title="Nathan Lardizabal | Contact">
 	<h1 class="mb-8 text-2xl font-semibold">contact me</h1>
-	<p class="text-sm font-light text-slate-300">
-		let's connect 🤝
-	</p>
+	<p class="text-sm font-light text-slate-300">let's connect 🤝</p>
 	<hr class="my-4 border-slate-700" />
 	<form id="contact-form" class="flex flex-col gap-3">
 		<label class="flex flex-col gap-1 text-sm text-slate-400">
@@ -41,7 +39,8 @@ const inputClass =
 				required
 				rows="6"
 				maxlength={MAX_MESSAGE_LENGTH}
-				class={inputClass}></textarea>
+				class={inputClass}
+			></textarea>
 		</label>
 		<button
 			type="submit"
@@ -59,10 +58,14 @@ const inputClass =
 
 	// Runs on every page view, including client-side navigations
 	document.addEventListener('astro:page-load', () => {
-		const form = document.getElementById('contact-form') as HTMLFormElement | null
+		const form = document.getElementById(
+			'contact-form'
+		) as HTMLFormElement | null
 		if (!form) return
 		const messageEl = document.getElementById('contact-form-message')!
-		const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!
+		const submitBtn = form.querySelector<HTMLButtonElement>(
+			'button[type="submit"]'
+		)!
 
 		form.addEventListener('submit', async (e) => {
 			e.preventDefault()
