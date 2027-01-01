@@ -292,8 +292,8 @@ importers:
   cms:
     dependencies:
       '@sanity/code-input':
-        specifier: ^7.3.18
-        version: 7.3.18(ef004a2d624973d623af5b91f0bf27ca)
+        specifier: ^8.0.4
+        version: 8.0.4(ef004a2d624973d623af5b91f0bf27ca)
       '@sanity/vision':
         specifier: ^6.28.2
         version: 6.28.2(33f608758edece527ea98afde772a835)
@@ -3345,13 +3345,13 @@ packages:
     resolution: {integrity: sha512-TnTpFoVOpiapDOHgEYwKcqjSB/Pp9ze3WJAX5BJ9BbXrT0bO+XtgoE8XKTszkI3rg8iZcxFPBrEvicZIi9CiHw==}
     engines: {node: '>=22.12.0'}
 
-  '@sanity/code-input@7.3.18':
-    resolution: {integrity: sha512-eBECqhznqcraCxQABBnKT0Ai526nj8klF7Yco4fUKi5hRY8+biBwJ0LpWtr/ShJqP5xg3og4oAzf2GKPKndrDg==}
-    engines: {node: '>=20.19 <22 || >=22.12'}
+  '@sanity/code-input@8.0.4':
+    resolution: {integrity: sha512-9ZQmeRJm5qstTDzt4xwJIfMEpqmz7X83tfYKs07K+Fg2zS0mCh+SwoLHS1LEiIRS/qqXtIrbSUmpiyF7FTicqA==}
+    engines: {node: '>=24.11'}
     peerDependencies:
-      react: ^19.2
-      sanity: ^5 || ^6.0.0-0
-      styled-components: ^6.1
+      react: ^19.2.2
+      sanity: ^6.27.0 || ^7.0.0-0
+      styled-components: ^6.1.15
 
   '@sanity/codegen@8.3.6':
     resolution: {integrity: sha512-V7HxtCkMW4C4Xrx9tZ4DIFQvAutL+yCnRzOtHmse4mpwCgbXGTfnKGayPAuqFFYoo/AlruXqMhXahsX6z00wqg==}
@@ -11656,7 +11656,7 @@ snapshots:
     transitivePeerDependencies:
       - vitest
 
-  '@sanity/code-input@7.3.18(ef004a2d624973d623af5b91f0bf27ca)':
+  '@sanity/code-input@8.0.4(ef004a2d624973d623af5b91f0bf27ca)':
     dependencies:
       '@codemirror/lang-html': 6.4.12
       '@codemirror/lang-java': 6.0.3

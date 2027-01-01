@@ -16,7 +16,7 @@
 		"typegen": "sanity schema extract --force && sanity typegen generate"
 	},
 	"dependencies": {
-		"@sanity/code-input": "^7.3.18",
+		"@sanity/code-input": "^8.0.4",
 		"@sanity/vision": "^6.28.2",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1",
